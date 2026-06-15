@@ -21,7 +21,7 @@
 :root{
   --bg:#0E1116; --bg2:#0B0E13; --panel:#171C25; --panel-hi:#1E2531;
   --border:#272F3D; --text:#E7ECF3; --mut:#8A94A6; --faint:#596375;
-  --trail:#E8A04C; --elev:#7FB98C; --hr:#F2715B; --blue:#5FA8E8;
+  --trail:#E8A04C; --elev:#7FB98C; --hr:#F2715B; --blue:#5FA8E8; --rec:#56C2C6;
   --mono:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
   --sans:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
 }
@@ -37,45 +37,43 @@ button{font-family:inherit;cursor:pointer}
 .mono{font-family:var(--mono);font-variant-numeric:tabular-nums}
 .tnum{font-variant-numeric:tabular-nums}
 
-/* ===========================================================================
-   STRUCTURE
-   =========================================================================== */
+/* STRUCTURE */
 #app{display:flex;flex-direction:column}
 @media(min-width:1000px){ #app{flex-direction:row} }
-
-aside{
-  background:var(--bg2); border-bottom:1px solid var(--border);
-  padding:16px; display:flex; flex-direction:column; gap:16px;
-}
+aside{background:var(--bg2);border-bottom:1px solid var(--border);
+  padding:16px;display:flex;flex-direction:column;gap:14px}
 @media(min-width:1000px){
   aside{width:280px;flex:0 0 280px;border-bottom:none;border-right:1px solid var(--border);
-        min-height:100vh;min-height:100dvh}
-}
+        min-height:100vh;min-height:100dvh}}
 main{flex:1;padding:16px;display:flex;flex-direction:column;gap:20px;overflow-x:hidden}
 @media(min-width:1000px){ main{padding:24px} }
 
-/* En-tête latéral */
 .brand{display:flex;align-items:center;gap:10px}
 .brand .badge{width:38px;height:38px;border-radius:12px;background:var(--trail);
   color:var(--bg);display:grid;place-items:center}
 .brand h1{font-size:18px;letter-spacing:-.02em}
 .brand p{margin:0;font-size:12px;color:var(--mut)}
 
-.sect-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
+.start-btn{width:100%;border:none;border-radius:14px;padding:13px;font-weight:700;font-size:15px;
+  background:var(--trail);color:#0E1116;display:flex;align-items:center;justify-content:center;gap:8px}
+.start-btn:active{transform:translateY(1px)}
 
-/* Liste de randos */
+.sect-label{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--faint)}
 nav{display:flex;flex-direction:column;gap:8px}
-.hike-btn{
-  text-align:left;border:1px solid var(--border);background:var(--panel);
+.hike-btn{text-align:left;border:1px solid var(--border);background:var(--panel);
   border-radius:14px;padding:12px;color:var(--text);transition:border-color .15s,background .15s;
-  display:flex;flex-direction:column;gap:6px;width:100%
-}
+  display:flex;flex-direction:column;gap:6px;width:100%}
 .hike-btn:hover{background:var(--panel-hi)}
 .hike-btn.on{background:var(--panel-hi)}
 .hike-row{display:flex;align-items:center;justify-content:space-between}
 .hike-name{display:flex;align-items:center;gap:8px;font-weight:600;font-size:14px}
 .dot{display:inline-block;width:8px;height:8px;border-radius:50%}
-.hike-meta{display:flex;gap:12px;font-size:12px;color:var(--mut)}
+.hike-meta{display:flex;gap:12px;font-size:12px;color:var(--mut);align-items:center}
+.tag{font-size:10px;padding:2px 6px;border-radius:6px;background:rgba(86,194,198,.12);
+  color:var(--rec);font-weight:600;letter-spacing:.03em}
+.del{margin-left:auto;color:var(--faint);background:none;border:none;padding:4px 6px;border-radius:6px;
+  display:grid;place-items:center}
+.del:hover{color:var(--hr);background:rgba(242,113,91,.12)}
 .tip-hint{margin-top:auto;font-size:12px;color:var(--faint);line-height:1.5}
 
 /* En-tête principal */
@@ -93,11 +91,10 @@ nav{display:flex;flex-direction:column;gap:8px}
 .charts{display:grid;grid-template-columns:1fr;gap:20px}
 @media(min-width:1000px){ .charts{grid-template-columns:1fr 1fr} }
 
-/* Cartes / widgets */
 .card{background:var(--panel);border:1px solid var(--border);border-radius:16px;padding:16px}
 .card h3{font-size:14px;display:flex;align-items:center;gap:8px}
+.note{color:var(--mut);font-size:13px;margin-top:10px;line-height:1.5}
 
-/* Stat-card */
 .stat{display:flex;flex-direction:column;gap:8px}
 .stat .top{display:flex;align-items:center;gap:8px}
 .stat .ico{width:30px;height:30px;border-radius:10px;display:grid;place-items:center}
@@ -106,20 +103,17 @@ nav{display:flex;flex-direction:column;gap:8px}
 .stat .unit{font-size:14px;color:var(--mut);margin-left:4px}
 .stat .sub{font-size:12px;color:var(--faint)}
 
-/* Lecture de point */
 .readout{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
 .ro{background:var(--bg2);border:1px solid var(--border);border-radius:12px;padding:10px}
 .ro .l{font-size:12px;color:var(--mut)}
 .ro .v{font-size:18px;font-weight:600;margin-top:2px}
 
-/* Temps */
 .tbar{display:flex;height:12px;border-radius:99px;overflow:hidden;background:var(--bg2);margin:12px 0}
 .tgrid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
 .tstat{display:flex;align-items:center;gap:10px}
 .tstat .l{font-size:12px;color:var(--mut)}
 .tstat .v{font-size:16px;font-weight:600}
 
-/* Carte */
 .map-wrap{position:relative;background:var(--bg2);border:1px solid var(--border);
   border-radius:16px;overflow:hidden}
 .map-wrap svg{width:100%;display:block;cursor:crosshair;touch-action:pan-y}
@@ -128,20 +122,39 @@ nav{display:flex;flex-direction:column;gap:8px}
 .legend .t{font-size:12px;font-weight:600;display:flex;align-items:center;gap:6px}
 .legend .e{display:flex;align-items:center;gap:8px;font-size:12px;color:var(--mut)}
 
-/* Graphiques */
 .chart-head{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
 .chart-head .meta{font-size:12px;color:var(--mut)}
 .chart-wrap{position:relative}
 .chart-wrap svg{width:100%;display:block;touch-action:pan-y}
-.tip{
-  position:absolute;pointer-events:none;display:none;
+.tip{position:absolute;pointer-events:none;display:none;
   border:1px solid var(--border);background:var(--panel-hi);border-radius:10px;
-  padding:6px 9px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap;z-index:5
-}
+  padding:6px 9px;font-size:12px;box-shadow:0 8px 24px rgba(0,0,0,.45);white-space:nowrap;z-index:5}
 .tip .row{display:flex;align-items:center;gap:6px}
 .tip b{font-weight:600}
 
 footer{font-size:12px;text-align:center;color:var(--faint);padding-top:4px}
+
+/* ÉCRAN D'ENREGISTREMENT (live) */
+.live{display:flex;flex-direction:column;gap:18px}
+.live-hero{display:flex;flex-direction:column;align-items:center;gap:2px}
+.rec-dot{width:10px;height:10px;border-radius:50%;background:var(--hr);display:inline-block;
+  animation:pulse 1.4s ease-in-out infinite;margin-right:8px;vertical-align:middle}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.live-state{font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:var(--mut)}
+.live-timer{font-family:var(--mono);font-size:54px;font-weight:600;line-height:1.05}
+.live-sub{color:var(--mut);font-size:13px}
+.live-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:760px){ .live-grid{grid-template-columns:repeat(4,1fr)} }
+.live-controls{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+.btn{border:1px solid var(--border);background:var(--panel);color:var(--text);border-radius:12px;
+  padding:13px 22px;font-weight:600;font-size:15px;display:flex;align-items:center;gap:8px}
+.btn:active{transform:translateY(1px)}
+.btn.primary{background:var(--trail);color:#0E1116;border-color:var(--trail)}
+.btn.danger{background:var(--hr);color:#0E1116;border-color:var(--hr)}
+.btn.ghost{background:transparent}
+.status{font-size:12px;color:var(--mut);text-align:center;min-height:16px}
+.status.err{color:var(--hr)}
+.empty{color:var(--mut);font-size:13px;text-align:center;padding:48px 12px}
 
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
 </style>
@@ -154,21 +167,21 @@ footer{font-size:12px;text-align:center;color:var(--faint);padding-top:4px}
       <span class="badge" id="brand-ico"></span>
       <div><h1>TrailScope</h1><p>Analyse de randonnée</p></div>
     </div>
+    <button class="start-btn" id="start-btn"></button>
     <div class="sect-label">Historique des activités</div>
     <nav id="hike-list"></nav>
     <div class="tip-hint">Survolez (ou glissez le doigt sur) les graphiques ou la carte :
       le curseur se synchronise sur les trois vues.</div>
   </aside>
-
   <main id="main"></main>
 </div>
 
 <script>
 "use strict";
 /* ===========================================================================
-   ICÔNES (SVG inline, style ligne — aucune dépendance)
+   ICÔNES (SVG inline — aucune dépendance)
    =========================================================================== */
-const ICONS = {
+const ICONS={
   route:"<polyline points='3 17 9 11 13 15 21 7'/>",
   up:"<polyline points='3 17 9 11 13 15 21 7'/><polyline points='15 7 21 7 21 13'/>",
   down:"<polyline points='3 7 9 13 13 9 21 17'/><polyline points='15 17 21 17 21 11'/>",
@@ -181,51 +194,48 @@ const ICONS = {
   gauge:"<circle cx='12' cy='13' r='8'/><line x1='12' y1='13' x2='16' y2='9'/>",
   compass:"<circle cx='12' cy='12' r='9'/><polygon points='16 8 11 11 8 16 13 13' fill='currentColor' stroke='none'/>",
   chevron:"<polyline points='9 6 15 12 9 18'/>",
-  activity:"<polyline points='2 12 7 12 10 4 14 20 17 12 22 12'/>"
+  activity:"<polyline points='2 12 7 12 10 4 14 20 17 12 22 12'/>",
+  play:"<polygon points='6 4 20 12 6 20' fill='currentColor' stroke='none'/>",
+  square:"<rect x='6' y='6' width='12' height='12' rx='2' fill='currentColor' stroke='none'/>",
+  x:"<line x1='6' y1='6' x2='18' y2='18'/><line x1='18' y1='6' x2='6' y2='18'/>",
+  trash:"<polyline points='4 7 20 7'/><path d='M9 7V5h6v2'/><path d='M6 7l1 13h10l1-13'/>"
 };
-function ic(name, size=16, color="currentColor", sw=2){
+function ic(name,size=16,color="currentColor",sw=2){
   return `<svg width="${size}" height="${size}" viewBox="0 0 24 24" fill="none"
     stroke="${color}" stroke-width="${sw}" stroke-linecap="round" stroke-linejoin="round"
     style="display:block">${ICONS[name]}</svg>`;
 }
 
 /* ===========================================================================
-   GÉNÉRATION DES DONNÉES (déterministe — identique à la version React)
+   GÉNÉRATION DES DONNÉES DE DÉMO (déterministe)
    =========================================================================== */
 function mulberry32(seed){let a=seed>>>0;return function(){a|=0;a=(a+0x6d2b79f5)|0;
   let t=Math.imul(a^(a>>>15),1|a);t=(t+Math.imul(t^(t>>>7),61|t))^t;
   return((t^(t>>>14))>>>0)/4294967296;};}
-
 function makeNoise(rng,oct=4){
   const L=Array.from({length:oct},(_,k)=>({f:Math.pow(1.9,k)*(0.7+rng()),
     a:1/Math.pow(1.8,k),p:rng()*Math.PI*2}));
   const n=L.reduce((s,l)=>s+l.a,0);
-  return t=>L.reduce((s,l)=>s+l.a*Math.sin(t*Math.PI*2*l.f+l.p),0)/n;
-}
+  return t=>L.reduce((s,l)=>s+l.a*Math.sin(t*Math.PI*2*l.f+l.p),0)/n;}
 function smooth(arr,w=3){return arr.map((_,i)=>{let s=0,n=0;
   for(let j=-w;j<=w;j++){const k=i+j;if(k>=0&&k<arr.length){s+=arr[k];n++;}}return s/n;});}
-
 function buildTrack(rng,N,start){
   const pts=[];let x=start.x,y=start.y,ang=start.ang;
   for(let i=0;i<N;i++){pts.push({x,y});
     ang+=(rng()-0.5)*0.9; ang+=Math.sin(i/N*Math.PI*2)*0.05;
-    const step=0.012+rng()*0.01;
-    x+=Math.cos(ang)*step; y+=Math.sin(ang)*step;
+    const step=0.012+rng()*0.01; x+=Math.cos(ang)*step; y+=Math.sin(ang)*step;
     x+=(0.5-x)*0.012; y+=(0.5-y)*0.012;}
   const xs=pts.map(p=>p.x),ys=pts.map(p=>p.y);
   const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
   const pad=0.1,span=1-pad*2;
   return pts.map(p=>({x:pad+((p.x-minX)/(maxX-minX||1))*span,
-                      y:pad+((p.y-minY)/(maxY-minY||1))*span}));
-}
+                      y:pad+((p.y-minY)/(maxY-minY||1))*span}));}
 function altitudeAt(shape,t,base,climb,noise){
   let a=base;const ss=x=>x*x*(3-2*x);
-  if(shape==="mountain"){const tp=0.54;
-    a+=t<=tp?climb*ss(t/tp):climb*ss(1-(t-tp)/(1-tp));a+=noise(t)*28;}
+  if(shape==="mountain"){const tp=0.54;a+=t<=tp?climb*ss(t/tp):climb*ss(1-(t-tp)/(1-tp));a+=noise(t)*28;}
   else if(shape==="flat"){a+=noise(t)*9+Math.sin(t*Math.PI*2)*4;}
   else{a+=climb*(0.5+0.5*Math.sin(t*Math.PI*3.2-1));a+=noise(t)*22;}
-  return a;
-}
+  return a;}
 function generateHike(cfg){
   const rng=mulberry32(cfg.seed),noise=makeNoise(rng,4),N=90;
   const track=buildTrack(rng,N,cfg.start);
@@ -241,14 +251,13 @@ function generateHike(cfg){
   const points=track.map((p,i)=>({i,dist:+(i*stepKm).toFixed(2),alt:Math.round(alt[i]),
     bpm:hr[i],pace:+pace[i].toFixed(1),x:p.x,y:p.y}));
   let gain=0,loss=0;for(let i=1;i<alt.length;i++){const d=alt[i]-alt[i-1];if(d>0)gain+=d;else loss+=-d;}
-  const pauses=cfg.pauseIdx.map(idx=>({...points[idx],idx}));
-  return {...cfg,points,pauses,elevGain:Math.round(gain),elevLoss:Math.round(loss),
+  return {...cfg,points,pauses:cfg.pauseIdx.map(idx=>({...points[idx],idx})),
+    elevGain:Math.round(gain),elevLoss:Math.round(loss),
     avgHr:Math.round(hr.reduce((s,v)=>s+v,0)/hr.length),maxHr:Math.max(...hr),
-    minAlt:Math.round(Math.min(...alt)),maxAlt:Math.round(Math.max(...alt))};
-}
+    minAlt:Math.round(Math.min(...alt)),maxAlt:Math.round(Math.max(...alt)),
+    hasAlt:true,hasHr:true,recorded:false};}
 
-/* ---- Configuration des 3 randonnées (contexte ardennais belge) ---- */
-const HIKES=[
+const DEMO=[
   {id:"montagne",name:"Rando Montagne",place:"Botrange · Hautes Fagnes",date:"8 juin 2026",
    shape:"mountain",seed:7,distanceKm:14.2,baseAlt:420,climb:560,fatigue:26,restHr:96,
    basePace:10.5,maxHrCap:178,totalSec:14700,pauseSec:2520,stops:3,pauseIdx:[22,48,70],
@@ -263,26 +272,39 @@ const HIKES=[
    start:{x:0.78,y:0.74,ang:-2.4},tint:"#7FB98C"}
 ].map(generateHike);
 
+/* Randonnées enregistrées (GPS) : chargées depuis localStorage */
+const STORE_KEY="trailscope.walks";
+function loadRecorded(){try{const r=localStorage.getItem(STORE_KEY);return r?JSON.parse(r):[];}
+  catch(e){return [];}}
+function saveRecorded(list){try{localStorage.setItem(STORE_KEY,JSON.stringify(list));}catch(e){}}
+let recordedWalks=loadRecorded();
+
+function allHikes(){return [...recordedWalks, ...DEMO];}
+
 /* ===========================================================================
    FORMATEURS
    =========================================================================== */
 const fmtDuration=s=>{const h=Math.floor(s/3600),m=Math.round((s%3600)/60);
   return h>0?`${h}h${String(m).padStart(2,"0")}`:`${m} min`;};
-const fmtPace=p=>{const m=Math.floor(p),sec=Math.round((p-m)*60);
-  return `${m}'${String(sec).padStart(2,"0")}"`;};
+const fmtClock=s=>{s=Math.max(0,Math.floor(s));const h=Math.floor(s/3600),
+  m=Math.floor((s%3600)/60),sec=s%60;
+  return (h>0?h+":":"")+String(m).padStart(h>0?2:1,"0")+":"+String(sec).padStart(2,"0");};
+const fmtPace=p=>{if(p==null||!isFinite(p))return "—";
+  const m=Math.floor(p),sec=Math.round((p-m)*60);return `${m}'${String(sec).padStart(2,"0")}"`;};
 
 /* ===========================================================================
-   ÉTAT
+   ÉTAT GLOBAL
    =========================================================================== */
-let activeId=HIKES[0].id;
+let screen="dashboard";
+let activeId=DEMO[0].id;
 let hoverIndex=null;
-const geo={}; // géométrie des graphiques (pour le survol)
+let curN=90, curCharts=[];
+const geo={};
 const VB={w:600,h:200,padL:42,padR:12,padT:12,padB:26};
 const plotW=VB.w-VB.padL-VB.padR, plotH=VB.h-VB.padT-VB.padB;
-const xFor=i=>VB.padL+(i/89)*plotW;
+const xFor=(i,N)=>VB.padL+(i/Math.max(1,N-1))*plotW;
 const yFor=(v,mn,mx)=>VB.padT+(1-(v-mn)/((mx-mn)||1))*plotH;
-
-const T={trail:"#E8A04C",elev:"#7FB98C",hr:"#F2715B",blue:"#5FA8E8",
+const T={trail:"#E8A04C",elev:"#7FB98C",hr:"#F2715B",blue:"#5FA8E8",rec:"#56C2C6",
   text:"#E7ECF3",mut:"#8A94A6",border:"#272F3D",bg:"#0E1116",bg2:"#0B0E13"};
 
 /* ===========================================================================
@@ -290,339 +312,490 @@ const T={trail:"#E8A04C",elev:"#7FB98C",hr:"#F2715B",blue:"#5FA8E8",
    =========================================================================== */
 function renderSidebar(){
   document.getElementById("brand-ico").innerHTML=ic("compass",20,"#0E1116",2.3);
+  const sb=document.getElementById("start-btn");
+  sb.innerHTML=ic("play",16,"#0E1116",2.3)+" Démarrer une marche";
+  sb.onclick=startWalk;
+
   const nav=document.getElementById("hike-list");
-  nav.innerHTML=HIKES.map(h=>`
-    <button class="hike-btn ${h.id===activeId?'on':''}" data-id="${h.id}"
-      style="border-color:${h.id===activeId?h.tint:'var(--border)'}">
+  nav.innerHTML=allHikes().map(h=>`
+    <button class="hike-btn ${h.id===activeId&&screen==='dashboard'?'on':''}" data-id="${h.id}"
+      style="border-color:${h.id===activeId&&screen==='dashboard'?h.tint:'var(--border)'}">
       <div class="hike-row">
         <span class="hike-name"><span class="dot" style="background:${h.tint}"></span>${h.name}</span>
         <span style="color:${h.id===activeId?h.tint:'var(--faint)'}">${ic("chevron",15)}</span>
       </div>
-      <div class="hike-meta"><span>${h.place}</span></div>
+      <div class="hike-meta"><span>${h.place}</span>
+        ${h.recorded?`<span class="tag">GPS</span>
+        <button class="del" data-del="${h.id}" title="Supprimer">${ic("trash",14)}</button>`:""}</div>
       <div class="hike-meta mono">
-        <span>${h.distanceKm} km</span><span>+${h.elevGain} m</span><span>${fmtDuration(h.totalSec)}</span>
-      </div>
+        <span>${h.distanceKm} km</span>
+        <span>${h.hasAlt?("+"+h.elevGain+" m"):"—"}</span>
+        <span>${fmtDuration(h.totalSec)}</span></div>
     </button>`).join("");
-  nav.querySelectorAll(".hike-btn").forEach(b=>
-    b.addEventListener("click",()=>{activeId=b.dataset.id;hoverIndex=null;renderSidebar();renderMain();}));
+
+  nav.querySelectorAll(".hike-btn").forEach(b=>b.addEventListener("click",e=>{
+    if(e.target.closest(".del"))return;
+    activeId=b.dataset.id;hoverIndex=null;screen="dashboard";renderSidebar();renderMain();}));
+  nav.querySelectorAll(".del").forEach(b=>b.addEventListener("click",e=>{
+    e.stopPropagation();deleteWalk(b.dataset.del);}));
+}
+function deleteWalk(id){
+  recordedWalks=recordedWalks.filter(w=>w.id!==id);
+  saveRecorded(recordedWalks);
+  if(activeId===id)activeId=DEMO[0].id;
+  renderSidebar();renderMain();
 }
 
 /* ===========================================================================
-   CONSTRUCTION DES GRAPHIQUES (SVG natif)
+   GRAPHIQUE (SVG natif) — générique
    =========================================================================== */
 function buildChart(hike,key,color,fill){
-  const pts=hike.points;
+  const pts=hike.points, N=pts.length;
   const vals=pts.map(p=>p[key]);
-  const mn=Math.min(...vals), mx=Math.max(...vals);
-  const pad=(mx-mn)*0.12+ (key==='bpm'?6:8);
-  const dmn=mn-pad, dmx=mx+pad;
-  geo[key]={mn:dmn,mx:dmx};
-
-  // ligne / aire
-  let line="", area="";
-  pts.forEach((p,i)=>{
-    const x=xFor(i).toFixed(1), y=yFor(p[key],dmn,dmx).toFixed(1);
-    line+=(i?"L":"M")+x+" "+y+" ";
-  });
-  area=line+`L${xFor(89).toFixed(1)} ${(VB.padT+plotH).toFixed(1)} L${VB.padL} ${(VB.padT+plotH).toFixed(1)} Z`;
-
-  // graduations Y (3)
+  const mn=Math.min(...vals),mx=Math.max(...vals);
+  const pad=(mx-mn)*0.12+(key==='bpm'?6:key==='pace'?1:8);
+  const dmn=mn-pad,dmx=mx+pad; geo[key]={mn:dmn,mx:dmx};
+  let line="";
+  pts.forEach((p,i)=>{line+=(i?"L":"M")+xFor(i,N).toFixed(1)+" "+yFor(p[key],dmn,dmx).toFixed(1)+" ";});
+  const area=line+`L${xFor(N-1,N).toFixed(1)} ${(VB.padT+plotH).toFixed(1)} L${VB.padL} ${(VB.padT+plotH).toFixed(1)} Z`;
   let yticks="";
-  for(let k=0;k<=2;k++){
-    const v=dmn+(dmx-dmn)*(k/2), y=yFor(v,dmn,dmx);
+  for(let k=0;k<=2;k++){const v=dmn+(dmx-dmn)*(k/2),y=yFor(v,dmn,dmx);
     yticks+=`<line x1="${VB.padL}" y1="${y}" x2="${VB.w-VB.padR}" y2="${y}"
       stroke="${T.border}" stroke-dasharray="2 4" opacity=".7"/>
-      <text x="${VB.padL-6}" y="${y+3}" text-anchor="end" font-size="10"
-      fill="${T.mut}">${Math.round(v)}</text>`;
-  }
-  // graduations X (km)
-  let xticks="";
-  [0,0.5,1].forEach(f=>{const i=Math.round(f*89),x=xFor(i);
-    xticks+=`<text x="${x}" y="${VB.h-8}" text-anchor="middle" font-size="10"
-      fill="${T.mut}">${pts[i].dist.toFixed(1)}</text>`;});
-
+      <text x="${VB.padL-6}" y="${y+3}" text-anchor="end" font-size="10" fill="${T.mut}">${Math.round(v)}</text>`;}
+  let xticks="";[0,0.5,1].forEach(f=>{const i=Math.round(f*(N-1)),x=xFor(i,N);
+    xticks+=`<text x="${x}" y="${VB.h-8}" text-anchor="middle" font-size="10" fill="${T.mut}">${pts[i].dist.toFixed(1)}</text>`;});
   const gid="g_"+key;
-  const fillLayer = fill
-    ? `<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
-         <stop offset="0%" stop-color="${color}" stop-opacity=".42"/>
-         <stop offset="100%" stop-color="${color}" stop-opacity=".02"/></linearGradient></defs>
-       <path d="${area}" fill="url(#${gid})"/>`
-    : "";
-
-  // ligne moyenne (cardio)
+  const fillLayer=fill?`<defs><linearGradient id="${gid}" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="${color}" stop-opacity=".42"/>
+      <stop offset="100%" stop-color="${color}" stop-opacity=".02"/></linearGradient></defs>
+      <path d="${area}" fill="url(#${gid})"/>`:"";
   let avgLine="";
   if(key==='bpm'){const y=yFor(hike.avgHr,dmn,dmx);
-    avgLine=`<line x1="${VB.padL}" y1="${y}" x2="${VB.w-VB.padR}" y2="${y}"
-      stroke="${color}" stroke-dasharray="4 4" opacity=".4"/>`;}
-
+    avgLine=`<line x1="${VB.padL}" y1="${y}" x2="${VB.w-VB.padR}" y2="${y}" stroke="${color}" stroke-dasharray="4 4" opacity=".4"/>`;}
   return `<svg viewBox="0 0 ${VB.w} ${VB.h}" data-chart="${key}">
     ${fillLayer}${yticks}${xticks}${avgLine}
-    <path d="${line}" fill="none" stroke="${color}" stroke-width="2"
-      stroke-linejoin="round" stroke-linecap="round"/>
-    <line class="cursor" x1="0" y1="${VB.padT}" x2="0" y2="${VB.padT+plotH}"
-      stroke="#fff" stroke-opacity=".35" style="display:none"/>
-    <circle class="focus" r="4" fill="${color}" stroke="#fff" stroke-width="1.5" style="display:none"/>
-  </svg>`;
+    <path d="${line}" fill="none" stroke="${color}" stroke-width="2" stroke-linejoin="round" stroke-linecap="round"/>
+    <line class="cursor" x1="0" y1="${VB.padT}" x2="0" y2="${VB.padT+plotH}" stroke="#fff" stroke-opacity=".35" style="display:none"/>
+    <circle class="focus" r="4" fill="${color}" stroke="#fff" stroke-width="1.5" style="display:none"/></svg>`;
 }
 
 /* ===========================================================================
-   CONSTRUCTION DE LA CARTE (SVG topographique simulé)
+   CARTE TOPOGRAPHIQUE (SVG) — pour les activités sauvegardées
    =========================================================================== */
 function buildMap(hike){
-  const W=760,H=460, sx=x=>x*W, sy=y=>y*H;
-  const pts=hike.points;
+  const W=760,H=460,sx=x=>x*W,sy=y=>y*H,pts=hike.points,N=pts.length;
   let d="";pts.forEach((p,i)=>{d+=(i?"L":"M")+sx(p.x).toFixed(1)+" "+sy(p.y).toFixed(1)+" ";});
-
-  // lignes de niveau
-  const rng=mulberry32(hike.seed*13+1);
-  const cx=0.5+(rng()-0.5)*0.2, cy=0.45+(rng()-0.5)*0.2;
+  const rng=mulberry32((hike.seed||7)*13+1);
+  const cx=0.5+(rng()-0.5)*0.2,cy=0.45+(rng()-0.5)*0.2;
   const wob=Array.from({length:8},()=>rng()*Math.PI*2);
   let contours="";
-  for(let ring=0;ring<7;ring++){
-    const baseR=0.07+ring*0.072,seg=48;let pp="";
+  for(let ring=0;ring<7;ring++){const baseR=0.07+ring*0.072,seg=48;let pp="";
     for(let k=0;k<=seg;k++){const a=k/seg*Math.PI*2;
-      const w=wob.reduce((s,ph,n)=>s+Math.sin(a*(n+2)+ph)/(n+2),0)*0.018;
-      const r=baseR+w;
+      const w=wob.reduce((s,ph,n)=>s+Math.sin(a*(n+2)+ph)/(n+2),0)*0.018;const r=baseR+w;
       pp+=(k?"L":"M")+sx(cx+Math.cos(a)*r*1.15).toFixed(1)+" "+sy(cy+Math.sin(a)*r).toFixed(1)+" ";}
-    contours+=`<path d="${pp}Z" fill="none" stroke="${T.elev}" stroke-width="1"
-      opacity="${(0.07+ring*0.012).toFixed(3)}"/>`;
-  }
-  // quadrillage
+    contours+=`<path d="${pp}Z" fill="none" stroke="${T.elev}" stroke-width="1" opacity="${(0.07+ring*0.012).toFixed(3)}"/>`;}
   let grid="";
-  for(let i=0;i<=10;i++)grid+=`<line x1="${i/10*W}" y1="0" x2="${i/10*W}" y2="${H}"
-    stroke="#2A3340" stroke-width=".5" opacity=".4"/>`;
-  for(let i=0;i<=6;i++)grid+=`<line x1="0" y1="${i/6*H}" x2="${W}" y2="${i/6*H}"
-    stroke="#2A3340" stroke-width=".5" opacity=".4"/>`;
-  // pauses
-  let pauses="";hike.pauses.forEach(p=>{pauses+=`<g transform="translate(${sx(p.x)},${sy(p.y)})">
+  for(let i=0;i<=10;i++)grid+=`<line x1="${i/10*W}" y1="0" x2="${i/10*W}" y2="${H}" stroke="#2A3340" stroke-width=".5" opacity=".4"/>`;
+  for(let i=0;i<=6;i++)grid+=`<line x1="0" y1="${i/6*H}" x2="${W}" y2="${i/6*H}" stroke="#2A3340" stroke-width=".5" opacity=".4"/>`;
+  let pauses="";(hike.pauses||[]).forEach(p=>{pauses+=`<g transform="translate(${sx(p.x)},${sy(p.y)})">
     <circle r="9" fill="${T.bg}" stroke="${T.trail}" stroke-width="2"/>
     <rect x="-3" y="-3.5" width="2" height="7" rx=".6" fill="${T.trail}"/>
     <rect x="1" y="-3.5" width="2" height="7" rx=".6" fill="${T.trail}"/></g>`;});
-
-  const s0=pts[0], sN=pts[89];
+  const s0=pts[0],sN=pts[N-1];
   return `<svg viewBox="0 0 ${W} ${H}">
-    <defs>
-      <linearGradient id="mapBg" x1="0" y1="0" x2="0" y2="1">
-        <stop offset="0%" stop-color="#141A22"/><stop offset="100%" stop-color="#0C1016"/></linearGradient>
+    <defs><linearGradient id="mapBg" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#141A22"/><stop offset="100%" stop-color="#0C1016"/></linearGradient>
       <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
-        <feGaussianBlur stdDeviation="3.2" result="b"/>
-        <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-    </defs>
-    <rect width="${W}" height="${H}" fill="url(#mapBg)"/>
-    ${grid}${contours}
-    <path d="${d}" fill="none" stroke="${hike.tint}" stroke-width="6"
-      stroke-linejoin="round" stroke-linecap="round" opacity=".28" filter="url(#glow)"/>
-    <path d="${d}" fill="none" stroke="${hike.tint}" stroke-width="2.4"
-      stroke-linejoin="round" stroke-linecap="round"/>
-    ${pauses}
-    <g transform="translate(${sx(s0.x)},${sy(s0.y)})">
-      <circle r="11" fill="${T.elev}"/>
+      <feGaussianBlur stdDeviation="3.2" result="b"/>
+      <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter></defs>
+    <rect width="${W}" height="${H}" fill="url(#mapBg)"/>${grid}${contours}
+    <path d="${d}" fill="none" stroke="${hike.tint}" stroke-width="6" stroke-linejoin="round" stroke-linecap="round" opacity=".28" filter="url(#glow)"/>
+    <path d="${d}" fill="none" stroke="${hike.tint}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round"/>${pauses}
+    <g transform="translate(${sx(s0.x)},${sy(s0.y)})"><circle r="11" fill="${T.elev}"/>
       <circle r="11" fill="none" stroke="${T.elev}" stroke-width="2" opacity=".4">
         <animate attributeName="r" values="11;18;11" dur="2.4s" repeatCount="indefinite"/>
         <animate attributeName="opacity" values=".4;0;.4" dur="2.4s" repeatCount="indefinite"/></circle>
       <text text-anchor="middle" dy="4" font-size="11" font-weight="700" fill="#0E1116">D</text></g>
-    <g transform="translate(${sx(sN.x)},${sy(sN.y)})">
-      <circle r="11" fill="${T.hr}"/>
+    <g transform="translate(${sx(sN.x)},${sy(sN.y)})"><circle r="11" fill="${T.hr}"/>
       <text text-anchor="middle" dy="4" font-size="11" font-weight="700" fill="#0E1116">A</text></g>
-    <g class="map-cursor" style="display:none">
-      <circle r="13" fill="#fff" opacity=".14"/>
+    <g class="map-cursor" style="display:none"><circle r="13" fill="#fff" opacity=".14"/>
       <circle r="5.5" fill="#fff" stroke="${hike.tint}" stroke-width="2.5"/></g>
-    <g transform="translate(${W-42},42)" opacity=".85">
-      <circle r="16" fill="#171C25" stroke="${T.border}" stroke-width="1"/>
+    <g transform="translate(${W-42},42)" opacity=".85"><circle r="16" fill="#171C25" stroke="${T.border}" stroke-width="1"/>
       <path d="M0 -11 L4 2 L0 -1 L-4 2 Z" fill="${T.hr}"/>
       <text text-anchor="middle" dy="-12" font-size="7" fill="${T.mut}">N</text></g>
-    <g transform="translate(22,${H-24})">
-      <line x1="0" y1="0" x2="70" y2="0" stroke="${T.mut}" stroke-width="2"/>
+    <g transform="translate(22,${H-24})"><line x1="0" y1="0" x2="70" y2="0" stroke="${T.mut}" stroke-width="2"/>
       <line x1="0" y1="-4" x2="0" y2="4" stroke="${T.mut}" stroke-width="2"/>
       <line x1="70" y1="-4" x2="70" y2="4" stroke="${T.mut}" stroke-width="2"/>
-      <text x="35" y="-7" text-anchor="middle" font-size="9" fill="${T.mut}">${(hike.distanceKm/6).toFixed(1)} km</text></g>
-  </svg>`;
+      <text x="35" y="-7" text-anchor="middle" font-size="9" fill="${T.mut}">${(hike.distanceKm/6).toFixed(1)} km</text></g></svg>`;
 }
 
 /* ===========================================================================
-   RENDU PRINCIPAL
+   TABLEAU DE BORD
    =========================================================================== */
 function renderMain(){
-  const h=HIKES.find(x=>x.id===activeId);
+  const h=allHikes().find(x=>x.id===activeId)||DEMO[0];
+  curN=h.points.length;
   const avgPace=h.totalSec/60/h.distanceKm;
   const avgSpeed=(h.distanceKm/(h.totalSec/3600)).toFixed(1);
-  const moving=h.totalSec-h.pauseSec, movePct=(moving/h.totalSec)*100;
+  const moving=h.totalSec-h.pauseSec,movePct=(moving/h.totalSec)*100;
+
+  // 2e graphique : cardio si dispo, sinon allure (marche GPS), sinon note
+  curCharts=[];
+  let chart1,chart2;
+  if(h.hasAlt!==false){curCharts.push("alt");
+    chart1=`<div class="card"><div class="chart-head"><h3>${ic("mountain",16,T.elev)} Profil d'altitude</h3>
+      <span class="meta mono">${h.minAlt} – ${h.maxAlt} m</span></div>
+      <div class="chart-wrap" id="wrap-alt">${buildChart(h,"alt",T.elev,true)}<div class="tip" id="tip-alt"></div></div></div>`;}
+  else chart1=`<div class="card"><h3>${ic("mountain",16,T.elev)} Profil d'altitude</h3>
+      <div class="note">Altitude GPS non disponible sur cet appareil pour cette marche.</div></div>`;
+
+  if(h.hasHr!==false){curCharts.push("bpm");
+    chart2=`<div class="card"><div class="chart-head"><h3>${ic("heart",16,T.hr)} Fréquence cardiaque</h3>
+      <span class="meta mono">moy ${h.avgHr} · max ${h.maxHr} bpm</span></div>
+      <div class="chart-wrap" id="wrap-bpm">${buildChart(h,"bpm",T.hr,false)}<div class="tip" id="tip-bpm"></div></div></div>`;}
+  else {curCharts.push("pace");
+    const pv=h.points.map(p=>p.pace);
+    chart2=`<div class="card"><div class="chart-head"><h3>${ic("gauge",16,T.blue)} Allure</h3>
+      <span class="meta mono">${fmtPace(Math.min(...pv))} – ${fmtPace(Math.max(...pv))} /km</span></div>
+      <div class="chart-wrap" id="wrap-pace">${buildChart(h,"pace",T.blue,false)}<div class="tip" id="tip-pace"></div></div>
+      <div class="note" style="margin-top:8px">Cardio non enregistré : un téléphone seul ne mesure pas la fréquence cardiaque (capteur requis).</div></div>`;}
 
   document.getElementById("main").innerHTML=`
     <header class="head">
-      <div>
-        <div class="loc">${ic("pin",13,h.tint)} ${h.place} · ${h.date}</div>
-        <h2>${h.name}</h2>
-      </div>
-      <div class="pill">${ic("activity",16,h.tint)}
-        <span class="mono">${avgSpeed} km/h</span>
+      <div><div class="loc">${ic("pin",13,h.tint)} ${h.place} · ${h.date}</div><h2>${h.name}</h2></div>
+      <div class="pill">${ic("activity",16,h.tint)}<span class="mono">${avgSpeed} km/h</span>
         <span style="color:var(--mut)">allure ${fmtPace(avgPace)}/km</span></div>
     </header>
 
     <section class="stats">
-      ${statCard("route",  "Distance",  h.distanceKm,            "km",  T.trail, `allure moy. ${fmtPace(avgPace)}/km`)}
-      ${statCard("up",     "Dénivelé +",`+${h.elevGain}`,        "m",   T.elev,  `point haut ${h.maxAlt} m`)}
-      ${statCard("down",   "Dénivelé −",`−${h.elevLoss}`,        "m",   T.blue,  `point bas ${h.minAlt} m`)}
-      ${statCard("clock",  "Durée totale",fmtDuration(h.totalSec),"",   T.hr,    `${h.stops} arrêt${h.stops>1?'s':''}`)}
+      ${statCard("route","Distance",h.distanceKm,"km",T.trail,`allure moy. ${fmtPace(avgPace)}/km`)}
+      ${statCard("up","Dénivelé +",h.hasAlt?`+${h.elevGain}`:"—","m",T.elev,h.hasAlt?`point haut ${h.maxAlt} m`:"altitude indispo.")}
+      ${statCard("down","Dénivelé −",h.hasAlt?`−${h.elevLoss}`:"—","m",T.blue,h.hasAlt?`point bas ${h.minAlt} m`:"altitude indispo.")}
+      ${statCard("clock","Durée totale",fmtDuration(h.totalSec),"",T.hr,`${h.stops} arrêt${h.stops>1?'s':''}`)}
     </section>
 
     <section class="mid">
-      <div class="map-wrap" id="map-wrap">
-        ${buildMap(h)}
-        <div class="legend">
-          <span class="t">${ic("compass",13,h.tint)} Tracé GPS</span>
+      <div class="map-wrap" id="map-wrap">${buildMap(h)}
+        <div class="legend"><span class="t">${ic("compass",13,h.tint)} Tracé GPS</span>
           <span class="e"><span class="dot" style="background:${T.elev}"></span>Départ</span>
           <span class="e"><span class="dot" style="background:${T.hr}"></span>Arrivée</span>
-          <span class="e"><span class="dot" style="background:${T.trail}"></span>Pauses (${h.stops})</span>
-        </div>
+          <span class="e"><span class="dot" style="background:${T.trail}"></span>Pauses (${h.stops})</span></div>
       </div>
-
       <div style="display:flex;flex-direction:column;gap:20px">
-        <div class="card">
-          <h3>${ic("gauge",16,h.tint)} <span id="ro-title">Survolez pour analyser</span></h3>
+        <div class="card"><h3>${ic("gauge",16,h.tint)} <span id="ro-title">Survolez pour analyser</span></h3>
           <div class="readout">
-            ${roCell("Distance","ro-dist",T.trail)}
-            ${roCell("Altitude","ro-alt",T.elev)}
-            ${roCell("Cardio","ro-bpm",T.hr)}
-            ${roCell("Allure","ro-pace",T.blue)}
-          </div>
-        </div>
-
-        <div class="card">
-          <h3>${ic("clock",16,T.trail)} Gestion du temps</h3>
-          <div class="tbar">
-            <div style="width:${movePct}%;background:${T.trail}"></div>
-            <div style="width:${100-movePct}%;background:${T.mut}"></div>
-          </div>
+            ${roCell("Distance","ro-dist",T.trail)}${roCell("Altitude","ro-alt",T.elev)}
+            ${roCell("Cardio","ro-bpm",T.hr)}${roCell("Allure","ro-pace",T.blue)}</div></div>
+        <div class="card"><h3>${ic("clock",16,T.trail)} Gestion du temps</h3>
+          <div class="tbar"><div style="width:${movePct}%;background:${T.trail}"></div>
+            <div style="width:${100-movePct}%;background:${T.mut}"></div></div>
           <div class="tgrid">
             ${tStat("timer",T.trail,"En mouvement",fmtDuration(moving))}
             ${tStat("clock",T.text,"Temps total",fmtDuration(h.totalSec))}
             ${tStat("pause",T.mut,"Pauses cumulées",fmtDuration(h.pauseSec))}
-            ${tStat("pin",T.mut,"Nombre d'arrêts",String(h.stops))}
-          </div>
-        </div>
+            ${tStat("pin",T.mut,"Nombre d'arrêts",String(h.stops))}</div></div>
       </div>
     </section>
 
-    <section class="charts">
-      <div class="card">
-        <div class="chart-head">
-          <h3>${ic("mountain",16,T.elev)} Profil d'altitude</h3>
-          <span class="meta mono">${h.minAlt} – ${h.maxAlt} m</span>
-        </div>
-        <div class="chart-wrap" id="wrap-alt">${buildChart(h,"alt",T.elev,true)}
-          <div class="tip" id="tip-alt"></div></div>
-      </div>
-      <div class="card">
-        <div class="chart-head">
-          <h3>${ic("heart",16,T.hr)} Fréquence cardiaque</h3>
-          <span class="meta mono">moy ${h.avgHr} · max ${h.maxHr} bpm</span>
-        </div>
-        <div class="chart-wrap" id="wrap-bpm">${buildChart(h,"bpm",T.hr,false)}
-          <div class="tip" id="tip-bpm"></div></div>
-      </div>
-    </section>
-
-    <footer>TrailScope · données simulées · application autonome (SVG natif, hors-ligne)</footer>
-  `;
+    <section class="charts">${chart1}${chart2}</section>
+    <footer>TrailScope · application autonome (SVG natif, hors-ligne)</footer>`;
   wireInteractions(h);
   applyHover(null);
 }
-
 function statCard(icon,lab,val,unit,accent,sub){
-  return `<div class="card stat">
-    <div class="top"><span class="ico" style="background:${accent}1F;color:${accent}">${ic(icon,16,accent)}</span>
-      <span class="lab">${lab}</span></div>
+  return `<div class="card stat"><div class="top">
+    <span class="ico" style="background:${accent}1F;color:${accent}">${ic(icon,16,accent)}</span>
+    <span class="lab">${lab}</span></div>
     <div><span class="val mono">${val}</span>${unit?`<span class="unit">${unit}</span>`:""}</div>
-    <span class="sub">${sub}</span></div>`;
-}
-function roCell(lab,id,color){
-  return `<div class="ro"><div class="l">${lab}</div>
-    <div class="v mono" id="${id}" style="color:${color}">—</div></div>`;
-}
-function tStat(icon,color,lab,val){
-  return `<div class="tstat">${ic(icon,16,color)}
-    <div><div class="l">${lab}</div><div class="v mono">${val}</div></div></div>`;
+    <span class="sub">${sub}</span></div>`;}
+function roCell(lab,id,color){return `<div class="ro"><div class="l">${lab}</div>
+    <div class="v mono" id="${id}" style="color:${color}">—</div></div>`;}
+function tStat(icon,color,lab,val){return `<div class="tstat">${ic(icon,16,color)}
+    <div><div class="l">${lab}</div><div class="v mono">${val}</div></div></div>`;}
+
+/* Survol synchronisé carte + graphiques + lecture */
+function wireInteractions(h){
+  curCharts.forEach(key=>{
+    const wrap=document.getElementById("wrap-"+key);if(!wrap)return;
+    const svg=wrap.querySelector("svg");
+    const move=e=>{const r=svg.getBoundingClientRect();
+      const cx=(e.touches?e.touches[0].clientX:e.clientX);
+      const i=Math.max(0,Math.min(curN-1,Math.round(((cx-r.left)/r.width*VB.w-VB.padL)/plotW*(curN-1))));
+      setHover(i);};
+    svg.addEventListener("pointermove",move);svg.addEventListener("pointerdown",move);
+    svg.addEventListener("pointerleave",()=>setHover(null));});
+  const mw=document.getElementById("map-wrap");const msvg=mw.querySelector("svg");
+  const mmove=e=>{const r=msvg.getBoundingClientRect();
+    const cx=(e.touches?e.touches[0].clientX:e.clientX),cy=(e.touches?e.touches[0].clientY:e.clientY);
+    const mx=(cx-r.left)/r.width,my=(cy-r.top)/r.height;let best=0,bd=Infinity;
+    h.points.forEach((p,i)=>{const dd=(p.x-mx)**2+(p.y-my)**2;if(dd<bd){bd=dd;best=i;}});setHover(best);};
+  msvg.addEventListener("pointermove",mmove);msvg.addEventListener("pointerdown",mmove);
+  msvg.addEventListener("pointerleave",()=>setHover(null));}
+function setHover(i){hoverIndex=i;applyHover(i);}
+function applyHover(i){
+  const h=allHikes().find(x=>x.id===activeId)||DEMO[0];
+  const has=i!=null,p=has?h.points[i]:null;
+  document.getElementById("ro-title").textContent=has?"Point analysé":"Survolez pour analyser";
+  document.getElementById("ro-dist").textContent=has?`${p.dist.toFixed(1)} km`:"—";
+  document.getElementById("ro-alt").textContent =has&&p.alt!=null?`${p.alt} m`:"—";
+  document.getElementById("ro-bpm").textContent =has&&p.bpm!=null?`${p.bpm} bpm`:"—";
+  document.getElementById("ro-pace").textContent=has?`${fmtPace(p.pace)}/km`:"—";
+  const mc=document.querySelector(".map-cursor");
+  if(mc){if(has){mc.style.display="";mc.setAttribute("transform",`translate(${(p.x*760).toFixed(1)},${(p.y*460).toFixed(1)})`);}else mc.style.display="none";}
+  curCharts.forEach(key=>{
+    const wrap=document.getElementById("wrap-"+key);if(!wrap)return;
+    const svg=wrap.querySelector("svg");const cur=svg.querySelector(".cursor"),foc=svg.querySelector(".focus");
+    const tip=document.getElementById("tip-"+key);
+    if(!has){cur.style.display="none";foc.style.display="none";tip.style.display="none";return;}
+    const x=xFor(i,curN),y=yFor(p[key],geo[key].mn,geo[key].mx);
+    cur.style.display="";cur.setAttribute("x1",x);cur.setAttribute("x2",x);
+    foc.style.display="";foc.setAttribute("cx",x);foc.setAttribute("cy",y);
+    let rows=`<div class="row" style="margin-bottom:3px"><b>${p.dist.toFixed(1)} km</b></div>`;
+    if(p.alt!=null)rows+=`<div class="row" style="color:${T.elev}">${ic("mountain",12,T.elev,2)} ${p.alt} m</div>`;
+    if(p.bpm!=null)rows+=`<div class="row" style="color:${T.hr}">${ic("heart",12,T.hr,2)} ${p.bpm} bpm</div>`;
+    rows+=`<div class="row" style="color:${T.trail}">${ic("gauge",12,T.trail,2)} ${fmtPace(p.pace)}/km</div>`;
+    tip.style.display="block";tip.innerHTML=rows;
+    tip.style.left=Math.max(8,Math.min(92,x/VB.w*100))+"%";
+    tip.style.top=(y/VB.h*100)+"%";tip.style.transform="translate(-50%,-115%)";});
 }
 
 /* ===========================================================================
-   INTERACTIONS — survol synchronisé (carte + 2 graphiques + lecture)
+   ENREGISTREMENT GPS EN DIRECT
    =========================================================================== */
-function wireInteractions(h){
-  // graphiques
-  ["alt","bpm"].forEach(key=>{
-    const wrap=document.getElementById("wrap-"+key);
-    const svg=wrap.querySelector("svg");
-    const move=e=>{
-      const r=svg.getBoundingClientRect();
-      const cx=(e.touches?e.touches[0].clientX:e.clientX);
-      const frac=(cx-r.left)/r.width;
-      const vbX=frac*VB.w;
-      let i=Math.round((vbX-VB.padL)/plotW*89);
-      i=Math.max(0,Math.min(89,i));
-      setHover(i);
-    };
-    svg.addEventListener("pointermove",move);
-    svg.addEventListener("pointerdown",move);
-    svg.addEventListener("pointerleave",()=>setHover(null));
-  });
-  // carte : point GPS le plus proche du curseur
-  const mw=document.getElementById("map-wrap");
-  const msvg=mw.querySelector("svg");
-  const mmove=e=>{
-    const r=msvg.getBoundingClientRect();
-    const cx=(e.touches?e.touches[0].clientX:e.clientX);
-    const cy=(e.touches?e.touches[0].clientY:e.clientY);
-    const mx=(cx-r.left)/r.width, my=(cy-r.top)/r.height;
-    let best=0,bd=Infinity;
-    h.points.forEach((p,i)=>{const dd=(p.x-mx)**2+(p.y-my)**2;if(dd<bd){bd=dd;best=i;}});
-    setHover(best);
-  };
-  msvg.addEventListener("pointermove",mmove);
-  msvg.addEventListener("pointerdown",mmove);
-  msvg.addEventListener("pointerleave",()=>setHover(null));
+const rec={active:false,paused:false,points:[],cumul:0,startT:0,pausedMs:0,lastPauseT:0,
+  stops:0,pauseIdx:[],watchId:null,timerId:null,hasAlt:false,lastRender:0,err:null,acc:null};
+
+function haversine(a,b){const R=6371000,toR=Math.PI/180;
+  const dLat=(b.lat-a.lat)*toR,dLon=(b.lon-a.lon)*toR,la1=a.lat*toR,la2=b.lat*toR;
+  const x=Math.sin(dLat/2)**2+Math.cos(la1)*Math.cos(la2)*Math.sin(dLon/2)**2;
+  return 2*R*Math.asin(Math.sqrt(x));}
+
+// Projette des points lat/lon vers une boîte W×H (aspect préservé, Nord en haut).
+function project(pts,W,H,pad){
+  if(!pts.length)return [];
+  const lat0=pts.reduce((s,p)=>s+p.lat,0)/pts.length;
+  const mLat=111320,mLon=111320*Math.cos(lat0*Math.PI/180);
+  const xs=pts.map(p=>p.lon*mLon),ys=pts.map(p=>p.lat*mLat);
+  const minX=Math.min(...xs),maxX=Math.max(...xs),minY=Math.min(...ys),maxY=Math.max(...ys);
+  const spanX=Math.max(1,maxX-minX),spanY=Math.max(1,maxY-minY);
+  const sc=Math.min((W-2*pad)/spanX,(H-2*pad)/spanY);
+  const offX=(W-spanX*sc)/2,offY=(H-spanY*sc)/2;
+  return pts.map((p,i)=>({px:offX+(xs[i]-minX)*sc, py:H-(offY+(ys[i]-minY)*sc)}));}
+
+function startWalk(){
+  screen="live";
+  Object.assign(rec,{active:true,paused:false,points:[],cumul:0,startT:0,pausedMs:0,
+    lastPauseT:0,stops:0,pauseIdx:[],hasAlt:false,lastRender:0,err:null,acc:null});
+  renderSidebar();renderLive();
+  if(!("geolocation" in navigator)){rec.err="La géolocalisation n'est pas disponible sur cet appareil.";renderLiveStatus();return;}
+  if(!window.isSecureContext){rec.err="Le GPS exige une connexion sécurisée (https). Déployez l'app sur GitHub Pages ou utilisez localhost.";renderLiveStatus();}
+  rec.watchId=navigator.geolocation.watchPosition(onPos,onErr,
+    {enableHighAccuracy:true,maximumAge:1000,timeout:20000});
+  rec.timerId=setInterval(updateLiveClock,1000);
+}
+function onErr(e){
+  rec.err=e.code===1?"Accès à la position refusé. Autorisez la localisation dans les réglages du navigateur, puis relancez.":
+          e.code===2?"Position indisponible (signal GPS faible). Placez-vous à ciel ouvert.":
+          "Délai GPS dépassé. Nouvelle tentative…";
+  renderLiveStatus();
+}
+function onPos(pos){
+  if(!rec.active||rec.paused)return;
+  rec.err=null;
+  const c=pos.coords,now=pos.timestamp||Date.now();
+  rec.acc=c.accuracy;
+  if(!rec.startT)rec.startT=now;
+  const pt={lat:c.latitude,lon:c.longitude,alt:(c.altitude!=null?c.altitude:null),t:now};
+  if(!rec.points.length){rec.points.push({...pt,dist:0});if(pt.alt!=null)rec.hasAlt=true;}
+  else{const last=rec.points[rec.points.length-1];
+    const d=haversine(last,pt);
+    if(d>=3){rec.cumul+=d;rec.points.push({...pt,dist:rec.cumul});if(pt.alt!=null)rec.hasAlt=true;}}
+  const t=Date.now();
+  if(t-rec.lastRender>900){rec.lastRender=t;renderLiveTrack();}
+}
+function pauseResume(){
+  if(rec.paused){rec.pausedMs+=Date.now()-rec.lastPauseT;rec.paused=false;}
+  else{rec.paused=true;rec.lastPauseT=Date.now();rec.stops++;rec.pauseIdx.push(rec.points.length-1);}
+  renderLiveControls();renderLiveStatus();
+}
+function cancelWalk(){stopWatch();screen="dashboard";renderSidebar();renderMain();}
+function stopWatch(){
+  if(rec.watchId!=null)navigator.geolocation.clearWatch(rec.watchId);
+  if(rec.timerId)clearInterval(rec.timerId);
+  rec.watchId=null;rec.timerId=null;rec.active=false;
+}
+function stopWalk(){
+  stopWatch();
+  if(rec.points.length<2||rec.cumul<15){
+    screen="dashboard";renderSidebar();
+    document.getElementById("main").innerHTML=
+      `<div class="empty">Trajet trop court pour être enregistré (moins de 15 m).<br><br>
+       <button class="btn primary" onclick="backToDash()">Retour</button></div>`;
+    return;}
+  const walk=buildRecordedHike();
+  recordedWalks.unshift(walk);saveRecorded(recordedWalks);
+  activeId=walk.id;screen="dashboard";renderSidebar();renderMain();
+}
+function backToDash(){screen="dashboard";activeId=DEMO[0].id;renderSidebar();renderMain();}
+
+function buildRecordedHike(){
+  const pts=rec.points,N=pts.length;
+  // altitude lissée
+  let alt=pts.map(p=>p.alt),hasAlt=rec.hasAlt;
+  if(hasAlt){let last=null;alt=alt.map(a=>a==null?last:(last=a,a));
+    if(alt[0]==null){const f=alt.find(a=>a!=null);alt=alt.map(a=>a==null?f:a);}
+    alt=smooth(alt,3);}
+  // allure par point (min/km)
+  const pace=pts.map((p,i)=>{if(i===0)return null;
+    const dt=(p.t-pts[i-1].t)/1000,dd=(p.dist-pts[i-1].dist)/1000;
+    return dd>0?Math.min(40,Math.max(4,(dt/60)/dd)):null;});
+  pace[0]=pace[1]||10;for(let i=1;i<N;i++)if(pace[i]==null)pace[i]=pace[i-1];
+  const paceS=smooth(pace,2);
+  // projection normalisée [0,1]
+  const proj=project(pts,1,1,0.12);
+  const points=pts.map((p,i)=>({i,dist:+(p.dist/1000).toFixed(3),
+    alt:hasAlt?Math.round(alt[i]):null,bpm:null,pace:+paceS[i].toFixed(1),
+    x:proj[i].px,y:proj[i].py}));
+  let gain=0,loss=0;if(hasAlt)for(let i=1;i<N;i++){const d=alt[i]-alt[i-1];if(d>0)gain+=d;else loss+=-d;}
+  const elapsed=Math.round((pts[N-1].t-rec.startT)/1000);
+  const paused=Math.round(rec.pausedMs/1000);
+  const now=new Date();
+  const dstr=now.toLocaleDateString("fr-BE",{day:"numeric",month:"long",year:"numeric"});
+  const tstr=now.toLocaleTimeString("fr-BE",{hour:"2-digit",minute:"2-digit"});
+  return {id:"rec-"+now.getTime(),name:"Marche du "+now.toLocaleDateString("fr-BE",{day:"numeric",month:"short"}),
+    place:"Tracé GPS · "+tstr,date:dstr,recorded:true,tint:T.rec,
+    seed:Math.floor(Math.abs(pts[0].lat*1000)%997)+1,
+    points,pauses:rec.pauseIdx.filter(i=>i>=0&&i<N).map(i=>({...points[i],idx:i})),
+    distanceKm:+(rec.cumul/1000).toFixed(2),totalSec:elapsed,pauseSec:paused,stops:rec.stops,
+    hasAlt,hasHr:false,
+    elevGain:Math.round(gain),elevLoss:Math.round(loss),
+    minAlt:hasAlt?Math.round(Math.min(...alt)):null,maxAlt:hasAlt?Math.round(Math.max(...alt)):null,
+    avgHr:null,maxHr:null};
 }
 
-function setHover(i){ hoverIndex=i; applyHover(i); }
+/* --- Rendu de l'écran live --- */
+function renderLive(){
+  document.getElementById("main").innerHTML=`
+    <div class="live">
+      <div class="live-hero">
+        <div class="live-state"><span class="rec-dot"></span><span id="live-state">Enregistrement</span></div>
+        <div class="live-timer" id="live-timer">0:00</div>
+        <div class="live-sub" id="live-moving">en mouvement 0:00 · pauses 0:00</div>
+      </div>
+      <section class="live-grid">
+        ${liveStat("route","Distance","live-dist","0.00 km",T.trail)}
+        ${liveStat("up","Dénivelé +","live-dplus","— m",T.elev)}
+        ${liveStat("down","Dénivelé −","live-dminus","— m",T.blue)}
+        ${liveStat("gauge","Allure","live-pace","—",T.rec)}
+      </section>
+      <div class="map-wrap" id="live-map"></div>
+      <div class="status" id="live-status"></div>
+      <div class="live-controls" id="live-controls"></div>
+      <div id="live-profile"></div>
+      <footer>Le tracé se dessine automatiquement à mesure que vous avancez.</footer>
+    </div>`;
+  renderLiveControls();renderLiveTrack();renderLiveStatus();updateLiveClock();
+}
+function liveStat(icon,lab,id,val,color){
+  return `<div class="card stat"><div class="top">
+    <span class="ico" style="background:${color}1F;color:${color}">${ic(icon,16,color)}</span>
+    <span class="lab">${lab}</span></div>
+    <div><span class="val mono" id="${id}">${val}</span></div></div>`;}
+function renderLiveControls(){
+  const el=document.getElementById("live-controls");if(!el)return;
+  el.innerHTML=
+    `<button class="btn" id="b-pause">${rec.paused?ic("play",16)+" Reprendre":ic("pause",16)+" Pause"}</button>
+     <button class="btn danger" id="b-stop">${ic("square",16,"#0E1116")} Terminer</button>
+     <button class="btn ghost" id="b-cancel">${ic("x",16)} Annuler</button>`;
+  document.getElementById("b-pause").onclick=pauseResume;
+  document.getElementById("b-stop").onclick=stopWalk;
+  document.getElementById("b-cancel").onclick=cancelWalk;
+  const st=document.getElementById("live-state");if(st)st.textContent=rec.paused?"En pause":"Enregistrement";
+}
+function updateLiveClock(){
+  const tm=document.getElementById("live-timer");if(!tm||!rec.startT)return;
+  const elapsed=(Date.now()-rec.startT)/1000;
+  const paused=(rec.pausedMs+(rec.paused?Date.now()-rec.lastPauseT:0))/1000;
+  tm.textContent=fmtClock(elapsed);
+  document.getElementById("live-moving").textContent=
+    `en mouvement ${fmtClock(elapsed-paused)} · pauses ${fmtClock(paused)}`;
+}
+function renderLiveStatus(){
+  const el=document.getElementById("live-status");if(!el)return;
+  if(rec.err){el.className="status err";el.textContent=rec.err;return;}
+  el.className="status";
+  el.textContent=rec.points.length<1?"Acquisition du signal GPS…":
+    `${rec.points.length} points · précision ${rec.acc?Math.round(rec.acc)+" m":"…"}`;
+}
+function liveStats(){
+  let gain=0,loss=0;const pts=rec.points;
+  if(rec.hasAlt){let alt=pts.map(p=>p.alt),last=null;alt=alt.map(a=>a==null?last:(last=a,a));
+    alt=smooth(alt.map(a=>a==null?0:a),3);
+    for(let i=1;i<alt.length;i++){const d=alt[i]-alt[i-1];if(d>0)gain+=d;else loss+=-d;}}
+  let pace=null;const n=pts.length;
+  if(n>=2){const k=Math.max(0,n-6);const dt=(pts[n-1].t-pts[k].t)/1000,dd=(pts[n-1].dist-pts[k].dist)/1000;
+    if(dd>0)pace=(dt/60)/dd;}
+  return {gain,loss,pace};
+}
+function renderLiveTrack(){
+  renderLiveStatus();
+  const dist=document.getElementById("live-dist");if(dist)dist.textContent=(rec.cumul/1000).toFixed(2)+" km";
+  const s=liveStats();
+  const dp=document.getElementById("live-dplus"),dm=document.getElementById("live-dminus"),pc=document.getElementById("live-pace");
+  if(dp)dp.textContent=rec.hasAlt?"+"+Math.round(s.gain)+" m":"— m";
+  if(dm)dm.textContent=rec.hasAlt?"−"+Math.round(s.loss)+" m":"— m";
+  if(pc)pc.textContent=s.pace?fmtPace(s.pace)+"/km":"—";
 
-function applyHover(i){
-  const h=HIKES.find(x=>x.id===activeId);
-  const has=i!=null;
-  const p=has?h.points[i]:null;
+  const map=document.getElementById("live-map");if(!map)return;
+  const W=760,H=460,pts=rec.points;
+  if(pts.length<1){map.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
+    <rect width="${W}" height="${H}" fill="#0C1016"/>
+    <text x="${W/2}" y="${H/2}" text-anchor="middle" fill="${T.mut}" font-size="16">En attente du signal GPS…</text></svg>`;return;}
+  const pr=project(pts,W,H,60);
+  let grid="";for(let i=0;i<=10;i++)grid+=`<line x1="${i/10*W}" y1="0" x2="${i/10*W}" y2="${H}" stroke="#2A3340" stroke-width=".5" opacity=".35"/>`;
+  for(let i=0;i<=6;i++)grid+=`<line x1="0" y1="${i/6*H}" x2="${W}" y2="${i/6*H}" stroke="#2A3340" stroke-width=".5" opacity=".35"/>`;
+  let d="";pr.forEach((p,i)=>{d+=(i?"L":"M")+p.px.toFixed(1)+" "+p.py.toFixed(1)+" ";});
+  const cur=pr[pr.length-1],st=pr[0];
+  map.innerHTML=`<svg viewBox="0 0 ${W} ${H}">
+    <defs><filter id="lglow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="3"/></filter></defs>
+    <rect width="${W}" height="${H}" fill="#0C1016"/>${grid}
+    <path d="${d}" fill="none" stroke="${T.rec}" stroke-width="6" opacity=".25" filter="url(#lglow)" stroke-linejoin="round" stroke-linecap="round"/>
+    <path d="${d}" fill="none" stroke="${T.rec}" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round"/>
+    <g transform="translate(${st.px},${st.py})"><circle r="9" fill="${T.elev}"/>
+      <text text-anchor="middle" dy="3.5" font-size="9" font-weight="700" fill="#0E1116">D</text></g>
+    <g transform="translate(${cur.px},${cur.py})"><circle r="13" fill="#fff" opacity=".14"/>
+      <circle r="6" fill="#fff" stroke="${T.rec}" stroke-width="2.5"/>
+      <circle r="6" fill="none" stroke="#fff" stroke-width="2" opacity=".5">
+        <animate attributeName="r" values="6;15;6" dur="1.8s" repeatCount="indefinite"/>
+        <animate attributeName="opacity" values=".5;0;.5" dur="1.8s" repeatCount="indefinite"/></circle></g>
+    <g transform="translate(${W-42},42)" opacity=".85"><circle r="16" fill="#171C25" stroke="${T.border}" stroke-width="1"/>
+      <path d="M0 -11 L4 2 L0 -1 L-4 2 Z" fill="${T.hr}"/>
+      <text text-anchor="middle" dy="-12" font-size="7" fill="${T.mut}">N</text></g></svg>`;
 
-  // lecture de point
-  document.getElementById("ro-title").textContent=has?"Point analysé":"Survolez pour analyser";
-  document.getElementById("ro-dist").textContent=has?`${p.dist.toFixed(1)} km`:"—";
-  document.getElementById("ro-alt").textContent =has?`${p.alt} m`:"—";
-  document.getElementById("ro-bpm").textContent =has?`${p.bpm} bpm`:"—";
-  document.getElementById("ro-pace").textContent=has?`${fmtPace(p.pace)}/km`:"—";
-
-  // curseur carte
-  const mc=document.querySelector(".map-cursor");
-  if(mc){ if(has){mc.style.display="";mc.setAttribute("transform",
-      `translate(${(p.x*760).toFixed(1)},${(p.y*460).toFixed(1)})`);} else mc.style.display="none"; }
-
-  // curseurs + infobulles des graphiques
-  ["alt","bpm"].forEach(key=>{
-    const wrap=document.getElementById("wrap-"+key);
-    const svg=wrap.querySelector("svg");
-    const cur=svg.querySelector(".cursor"), foc=svg.querySelector(".focus");
-    const tip=document.getElementById("tip-"+key);
-    if(!has){cur.style.display="none";foc.style.display="none";tip.style.display="none";return;}
-    const x=xFor(i), y=yFor(p[key],geo[key].mn,geo[key].mx);
-    cur.style.display="";cur.setAttribute("x1",x);cur.setAttribute("x2",x);
-    foc.style.display="";foc.setAttribute("cx",x);foc.setAttribute("cy",y);
-    // infobulle (positionnée en % de la largeur du conteneur)
-    tip.style.display="block";
-    tip.innerHTML=`<div class="row" style="margin-bottom:3px"><b>${p.dist.toFixed(1)} km</b></div>
-      <div class="row" style="color:${T.elev}">${ic("mountain",12,T.elev,2)} ${p.alt} m</div>
-      <div class="row" style="color:${T.hr}">${ic("heart",12,T.hr,2)} ${p.bpm} bpm</div>
-      <div class="row" style="color:${T.trail}">${ic("gauge",12,T.trail,2)} ${fmtPace(p.pace)}/km</div>`;
-    const leftPct=Math.max(8,Math.min(92,x/VB.w*100));
-    tip.style.left=leftPct+"%";
-    tip.style.top=(y/VB.h*100)+"%";
-    tip.style.transform="translate(-50%,-115%)";
-  });
+  // mini profil d'altitude live
+  const prof=document.getElementById("live-profile");
+  if(prof){
+    if(rec.hasAlt&&pts.length>=3){
+      const av=pts.map(p=>p.alt==null?null:p.alt);let last=null;
+      const a=av.map(v=>v==null?last:(last=v,v));const aS=smooth(a.map(v=>v==null?0:v),2);
+      const mn=Math.min(...aS),mx=Math.max(...aS),pad=(mx-mn)*0.12+5,dmn=mn-pad,dmx=mx+pad;
+      let line="";aS.forEach((v,i)=>{const x=xFor(i,aS.length),y=yFor(v,dmn,dmx);line+=(i?"L":"M")+x.toFixed(1)+" "+y.toFixed(1)+" ";});
+      const area=line+`L${xFor(aS.length-1,aS.length).toFixed(1)} ${VB.padT+plotH} L${VB.padL} ${VB.padT+plotH} Z`;
+      prof.innerHTML=`<div class="card"><div class="chart-head"><h3>${ic("mountain",16,T.elev)} Profil d'altitude (live)</h3>
+        <span class="meta mono">${Math.round(mn)} – ${Math.round(mx)} m</span></div>
+        <svg viewBox="0 0 ${VB.w} ${VB.h}" style="width:100%;display:block">
+        <defs><linearGradient id="lp" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="${T.elev}" stop-opacity=".4"/>
+          <stop offset="100%" stop-color="${T.elev}" stop-opacity=".02"/></linearGradient></defs>
+        <path d="${area}" fill="url(#lp)"/>
+        <path d="${line}" fill="none" stroke="${T.elev}" stroke-width="2" stroke-linejoin="round"/></svg></div>`;
+    } else if(!rec.hasAlt && pts.length>=3){
+      prof.innerHTML=`<div class="card"><h3>${ic("mountain",16,T.elev)} Profil d'altitude</h3>
+        <div class="note">Altitude GPS non transmise par cet appareil — D+/D− indisponibles pour cette marche.</div></div>`;
+    } else prof.innerHTML="";
+  }
 }
 
 /* ===========================================================================
@@ -630,7 +803,6 @@ function applyHover(i){
    =========================================================================== */
 renderSidebar();
 renderMain();
-
 if("serviceWorker" in navigator){
   window.addEventListener("load",()=>navigator.serviceWorker.register("./sw.js").catch(()=>{}));
 }

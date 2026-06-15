@@ -2,7 +2,7 @@
 // Stratégie : Network First (réseau d'abord, repli sur le cache hors-ligne),
 // alignée sur la convention de la PWA Flotte MCR.
 
-const CACHE = "trailscope-v1.0.0";
+const CACHE = "trailscope-v1.1.0";
 const ASSETS = [
   "./",
   "./index.html",
